@@ -1,0 +1,35 @@
+# Configuration for the Credit Card Fraud Detection project
+# Centralizing parameters here (instead of hardcoding across scripts)
+# makes the project easier to tune, review, and reuse.
+
+data:
+  raw_path: "data/creditcard.csv"
+  test_size: 0.2
+  random_state: 42
+
+fraud_rate: 0.0017   # ~0.17%, matches the real Kaggle creditcard.csv dataset
+
+smote:
+  k_neighbors: 5
+  target_minority_ratio: 0.10   # oversample fraud to 10% of majority class
+
+models:
+  logistic_regression:
+    max_iter: 1000
+    class_weight: "balanced"
+  random_forest:
+    n_estimators: 100
+    max_depth: 5
+    min_samples_leaf: 20
+    class_weight: "balanced"
+  isolation_forest:
+    n_estimators: 200
+    contamination: 0.0017   # matches expected fraud rate
+
+evaluation:
+  primary_metric: "average_precision"   # PR-AUC, not ROC-AUC, given extreme imbalance
+  decision_threshold: 0.5   # will be tuned in evaluate.py based on cost analysis
+
+logging:
+  level: "INFO"
+  log_file: "logs/pipeline.log"
